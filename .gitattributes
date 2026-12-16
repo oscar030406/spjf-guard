@@ -1,0 +1,2 @@
+# keep every byte as committed, so that MANIFEST.sha256 and the protocol lock hold
+* -text

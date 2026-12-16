@@ -235,6 +235,29 @@ def test_a_sealed_predictor_figure_the_paper_invents_is_caught(tmp_path):
     assert len(cpn.check_sealed_predictor(paper, rows)) == 1
 
 
+def test_a_sealed_auroc_interval_is_a_known_prose_source(tmp_path):
+    """Section 8 quotes the pooled AUROC of SPJF-E with its interval, both ends at four
+    decimals, from the same predictor table as the point."""
+    rows = [
+        {
+            "target": "pooled",
+            "score": "spjf_e",
+            "auroc": "0.9413770535082886",
+            "auroc_lo": "0.9349492132282865",
+            "auroc_hi": "0.9469989589379143",
+        }
+    ]
+    paper = tmp_path / "paper"
+    (paper / "sections").mkdir(parents=True)
+    (paper / "sections" / "08_experiments.tex").write_text(
+        "AUROC \\sealednum{0.9414} [\\sealednum{0.9349}, \\sealednum{0.9470}] on the sealed "
+        "terms, and no \\sealednum{0.9471}\n",
+        encoding="utf-8",
+    )
+    complaints = cpn.check_sealed_predictor(paper, rows)
+    assert len(complaints) == 1 and "0.9471" in complaints[0]
+
+
 def test_a_pass_told_to_leave_sealed_prose_alone_does_not_count_an_unknown_figure(tmp_path):
     """The legacy package reads no online output, so an online figure is unknown to it."""
     package, sealed_dir, _ = _emit(tmp_path)

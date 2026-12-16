@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "scripts/check_paper_numbers.py",
-      "sha256": "638d49f970f2744fad71d31ece19c3537683c5e225528f2d12d762a3a56d9a00",
-      "why": "Check C looked for every sourced numbers.csv row under \\devnum{}, so a sealed figure quoted in prose (a 'sealed.' key) always failed; it now looks under the key's own macro. run() gains sealed_prose so that a pass that reads no exact or online output can leave the sealed prose to the pass that reads them all. 2026-09-26: run() and --sealed-contrast-dir add the figures of outputs/sealed_dev_contrast/contrast.csv (rows not from the development pool) to the known sources of sealed prose. 2026-10-23 (commit 19cbc30, E-SC1): once outputs/sealed_online_cluster_bootstrap/ has its manifest, the point and both ends of each row of its bootstrap_summary.csv, at three decimals, are known sources of sealed prose. 2026-10-26: COINCIDENCE gains supplementary:tab:s_closed:24, the old closed-loop p99 5.609 that Table S21 no longer prints after the rerun on overlays 0-4."
+      "sha256": "f6441fae07cb11b3d39ca1e445445cd8f34a4ed3d576a00b84078a99a0726488",
+      "why": "Check C looked for every sourced numbers.csv row under \\devnum{}, so a sealed figure quoted in prose (a 'sealed.' key) always failed; it now looks under the key's own macro. run() gains sealed_prose so that a pass that reads no exact or online output can leave the sealed prose to the pass that reads them all. 2026-09-26: run() and --sealed-contrast-dir add the figures of outputs/sealed_dev_contrast/contrast.csv (rows not from the development pool) to the known sources of sealed prose. 2026-10-23 (commit 19cbc30, E-SC1): once outputs/sealed_online_cluster_bootstrap/ has its manifest, the point and both ends of each row of its bootstrap_summary.csv, at three decimals, are known sources of sealed prose. 2026-10-26: COINCIDENCE gains supplementary:tab:s_closed:24, the old closed-loop p99 5.609 that Table S21 no longer prints after the rerun on overlays 0-4. 2026-10-28: COINCIDENCE gains supplementary:tab:s_closed:18 (0.743), supplementary:closed-loop-replay-with-the-recorded-thi:22 (0.505) and 08_experiments:what-to-rank-by:12 (0.91). The 10-26 reruns replaced these three figures, and each had matched its exact-package row by value only."
     },
     {
       "path": "scripts/check_generated.py",
@@ -23,8 +23,8 @@
     },
     {
       "path": "tests/test_sealed_paper_tables.py",
-      "sha256": "d4d61b290fb412658dd65bffdf99c23077f0bc8365e048eea554e3c1ff594403",
-      "why": "Tests for the two check_paper_numbers changes: a sourced sealed figure in prose counts as printed under \\sealednum{}, and a pass told to leave the sealed prose alone does not count an unknown figure. 2026-10-23 (commit 19cbc30, E-SC1): a test that the ends of a sealed class-term interval in prose count as printed at three decimals, and that a figure from no source is still reported."
+      "sha256": "61790b535fe4a8ac249d56f98e03dd3eb17f3115bdf991bdba40e0892e5c1ebf",
+      "why": "Tests for the two check_paper_numbers changes: a sourced sealed figure in prose counts as printed under \\sealednum{}, and a pass told to leave the sealed prose alone does not count an unknown figure. 2026-10-23 (commit 19cbc30, E-SC1): a test that the ends of a sealed class-term interval in prose count as printed at three decimals, and that a figure from no source is still reported. 2026-10-28: a test that both ends of the pooled AUROC interval in prose count as printed at four decimals, and that an end from no source is still reported."
     },
     {
       "path": "scripts/online_paired_differences.py",
@@ -185,6 +185,11 @@
       "path": "tests/test_feature_refine.py",
       "sha256": "a66b83a5d8c08c0e703d250ee3ba6a7e640ef3b830a5a2ca1f4bef229e1a578b",
       "why": "2026-10-03: a term with refit cut-offs reads its own heavy flags in recompute and recompute_visible; every other term reads the prepared data's."
+    },
+    {
+      "path": "scripts/emit_paper_tables.py",
+      "sha256": "bf2969d6bafc0492a47eef046b6b9e12e7d0f92d0ad6c2173284914d49979a51",
+      "why": "2026-10-28: predictor_values indexes auroc_lo and auroc_hi at four decimals, the spelling in which Section 8 quotes the interval of the pooled sealed AUROC of SPJF-E from outputs/sealed_predictor/predictor_metrics.csv. It changes which printed figures count as sourced, and no table."
     }
   ]
 }

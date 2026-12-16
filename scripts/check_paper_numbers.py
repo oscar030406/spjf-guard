@@ -233,6 +233,24 @@ COINCIDENCE: dict[str, str] = {
         " overlays 0-2 (prechecks/closed_loop/out/open_vs_closed_mean.csv), not Guard-queue(300);"
         " Table S21 now gives the mean over overlays 0-4, 6.909"
     ),
+    "supplementary:tab:s_closed:18": (
+        "the printed 0.743 was the open-loop gap closed by SPJF-E at rho 0.5, as a mean over"
+        " overlays 0-2 (prechecks/closed_loop/out/open_vs_closed_mean.csv), not the upper end"
+        " of the Guard(600)|exact interval; Table S21 now gives the mean over overlays 0-4,"
+        " 0.754"
+    ),
+    "supplementary:closed-loop-replay-with-the-recorded-thi:22": (
+        "the printed 0.505 was the open-loop busiest-hour utilisation under FCFS at rho 0.5,"
+        " as a mean over overlays 0-2 (prechecks/closed_loop/out/open_vs_closed_mean.csv), not"
+        " the lower end of the Aging(600)|original interval; Section S6.5 now gives the mean"
+        " over overlays 0-4, 0.502"
+    ),
+    "08_experiments:what-to-rank-by:12": (
+        "the printed 0.91 was the share of the distance to SJF that repairing the largest 1%"
+        " of underestimates closes on two overlays (evidence/ranking_score/"
+        "out_sim_primary_rep{0,1}_mech.txt), not the affected share of Guard(300) in percent;"
+        " Section 8 now gives 0.84 to 0.86 over five overlays"
+    ),
 }
 """Rows of `numbers.csv` whose value matched a package artefact by accident: they are
 reported apart from real leftovers, because dropping them is the right outcome.

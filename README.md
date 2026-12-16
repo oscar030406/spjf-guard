@@ -1,16 +1,39 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Code and data for "Prediction-Driven Non-Preemptive Scheduling with Bounded Overtaking: A Per-Job Wait Guarantee"
 
-Yazhou Guo, Zexin Lin, Chengyang Huo, Yurong Song. Manuscript mathematics-4625685,
-*Mathematics* (MDPI), 2026, first revision.
+Yazhou Guo, Zexin Lin, Chengyang Huo, Yurong Song. *Mathematics* **2026**, 14(21), 4020.
+Article: <https://doi.org/10.3390/math14214020>. Archive: Zenodo, version 1.1.0-revision,
+<https://doi.org/10.5281/zenodo.23643805> (all versions: <https://doi.org/10.5281/zenodo.23035899>).
 
-Version 1.1.0-revision. Archived at Zenodo, <https://doi.org/10.5281/zenodo.23643805> (all versions:
-<https://doi.org/10.5281/zenodo.23035899>). The same files are in the GitHub repository
-<https://github.com/oscar030406/spjf-guard> under the tag `v1.1.0-revision`. Version
-1.0.1-submitted (doi:10.5281/zenodo.23039931) is the package of the manuscript as first
-submitted.
+## What the paper shows
+
+A shared grading server runs each submission to its end, one per machine. Running the
+submissions with the shortest predicted time first cuts the mean wait, but a wrong
+prediction can push one job back again and again. The paper gives each job its own promise:
+
+- **An identity.** On `k` non-preemptive, work-conserving servers with time limit `L`, the
+  extra wait of a job over first-come first-served equals the net work that overtook it,
+  divided by `k`, up to a tight error of `(2 - 2/k) L`.
+- **A guard around any scheduler.** It caps the work that may pass each job. No job then
+  waits more than a chosen `G` seconds longer than under first-come first-served, whatever
+  the arrivals and the predictions are.
+- **A test on withheld data.** On three course terms withheld until the method was frozen, a
+  guard that promises 600 s kept 0.894 (class-term interval 0.116–0.933) of the reduction
+  that shortest-job-first gives in the simulated 99th-percentile wait before deadlines, at
+  the busiest load. The gain shrank above full load. On a second platform, run at twice its
+  target load, the promise held but the gain did not appear.
+
+## About this repository
+
+The tag `v1.1.0-revision` holds the same files as the Zenodo archive. The `main` branch adds
+the citation of the published article, the Chinese README and the final version of the check
+that compares the printed numbers with the results. The tag `v1.0.1-submitted`
+(doi:10.5281/zenodo.23039931) is the package of the manuscript as first submitted
+(mathematics-4625685).
 
 This package holds the code, the configuration, the result tables and the run logs behind
-every number in the revised manuscript and its Supplementary Materials. It also holds the
+every number in the article and its Supplementary Materials. It also holds the
 Lean 4 files that prove the main results of Section 6. Its code rebuilds those numbers from
 the public datasets that the paper uses. The package does not contain the datasets
 themselves (see "Data availability") or the manuscript.
@@ -24,7 +47,7 @@ programs and files that produce each table.
 
 | Path | What it holds |
 |---|---|
-| `README.md`, `README.pdf` | this file |
+| `README.md`, `README.pdf`, `README.zh-CN.md` | this file, and a shorter version in Chinese |
 | `src/spjf_guard/` | the Python package that runs the main experiment: the queue simulator in front of `k` servers, which checks the paper's per-job bound on every simulated job (`sim/`); dataset readers and the lock on the sealed data (`data/`); causal features (`features/`); the running-time predictor (`predict/`); replay traces, parameter selection, metrics and tables (`experiment/`) |
 | `scripts/` | the command-line steps of the pipeline, listed under "Instructions to replicators" |
 | `configs/` | `main.yaml` holds every setting of the main experiment, each with a comment; the dated files are the configurations of the sensitivity runs, of the visibility runs and of the ACcoding held-out evaluation |
@@ -361,7 +384,10 @@ is what writes that file. Rows marked *no computation* are definitions or illust
 ## What differs from the authors' working repository
 
 The package is the revision commit (`3375919`) with the changes below. We changed
-nothing else in the commit.
+nothing else in the commit. After version 1.1.0-revision, the `main` branch on GitHub also
+took the final versions of `scripts/check_paper_numbers.py`, `scripts/emit_paper_tables.py`,
+`tests/test_sealed_paper_tables.py` and `docs/post_run_changes.json`. They change which
+printed figures count as sourced, and no table.
 
 We left out these files:
 

@@ -508,17 +508,19 @@ def produced_values(
 
 
 def predictor_values(rows: list[dict], out: dict, source: str = "sealed_predictor") -> None:
-    """The sealed terms' predictor metrics, in the spellings section 4 prints them in.
+    """The sealed terms' predictor metrics, in the spellings the paper prints them in.
 
-    These have no table of their own in the paper: the section quotes them in running
-    text, so indexing them here is what gives a sealed AUROC a source instead of leaving
-    it as a number nobody produces.
+    These have no table of their own in the paper: section 4 quotes them in running
+    text, and section 8 the pooled AUROC with its interval, so indexing them here is what
+    gives a sealed AUROC a source instead of leaving it as a number nobody produces.
     """
     add = _adder(out)
     for row in rows:
         where = f"{source}/predictor_metrics.csv[{row['target']} {row['score']}]"
         for field, digits in (
             ("auroc", 4),
+            ("auroc_lo", 4),
+            ("auroc_hi", 4),
             ("auroc", 3),
             ("average_precision", 3),
             ("rmse_log1p", 4),
